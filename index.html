@@ -1,0 +1,1805 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 社交分享标签 -->
+  <meta property="og:title" content="志成学校五年级数学闯关游戏（2107班）">
+  <meta property="og:description" content="陈老师设计的五年级数学闯关训练，涵盖简易方程、分数性质、长方体、分数乘法，快来挑战吧！">
+  <meta property="og:type" content="website">
+  <meta name="description" content="志成学校2107班 · 陈老师设计的五年级数学闯关训练游戏">
+
+<title>志成学校五年级数学闯关游戏（2107班）</title>
+<style>
+:root{--pri:#4F46E5;--pri-l:#818CF8;--pri-bg:#EEF2FF;--ok:#10B981;--ok-bg:#D1FAE5;--no:#EF4444;--no-bg:#FEE2E2;--warn:#F59E0B;--warn-bg:#FEF3C7;--tx:#1F2937;--tx-l:#6B7280;--bg:#F3F4F6;--card:#FFF;--bd:#E5E7EB}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Microsoft YaHei',sans-serif;background:var(--bg);color:var(--tx);line-height:1.8;font-size:15px}
+
+/* ========== 登录遮罩 ========== */
+#loginOverlay{position:fixed;top:0;left:0;width:100%;height:100%;z-index:9999;display:flex;align-items:center;justify-content:center;background:url('school_bg.jpg') center/cover no-repeat}
+#loginOverlay::before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(135deg,rgba(79,70,229,.85),rgba(124,58,237,.82) 50%,rgba(236,72,153,.78));backdrop-filter:blur(2px)}
+#loginBox{background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-radius:20px;padding:40px 36px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3);max-width:420px;width:92%;position:relative;z-index:1}
+#loginBox h2{font-size:22px;color:#4F46E5;margin-bottom:4px;line-height:1.4}
+#loginBox .sub{font-size:13px;color:#6B7280;margin-bottom:20px}
+#loginBox input{width:100%;padding:12px 16px;border:2px solid #E5E7EB;border-radius:10px;font-size:16px;outline:none;transition:.2s}
+#loginBox input:focus{border-color:#4F46E5;box-shadow:0 0 0 3px rgba(79,70,229,.15)}
+#loginBox .hint{font-size:12px;color:#9CA3AF;margin-top:8px;margin-bottom:16px}
+#loginBtn{padding:12px 0;width:100%;border:none;background:linear-gradient(135deg,#4F46E5,#7C3AED);color:#fff;font-size:16px;font-weight:700;border-radius:10px;cursor:pointer;transition:.2s;margin-top:4px}
+#loginBtn:hover{transform:translateY(-1px);box-shadow:0 4px 15px rgba(79,70,229,.4)}
+#loginErr{color:#EF4444;font-size:13px;margin-top:10px;display:none}
+#adminEntry{margin-top:18px;font-size:12px;color:rgba(255,255,255,.5);cursor:pointer;transition:.2s}
+#adminEntry:hover{color:rgba(255,255,255,.9)}
+.designer-tag{position:absolute;bottom:-32px;left:50%;transform:translateX(-50%);font-size:11px;color:rgba(0,0,0,.35);white-space:nowrap;letter-spacing:1px}
+
+/* ========== 撒花canvas ========== */
+#confettiCanvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:8999;display:none}
+
+/* ========== 庆祝弹窗 ========== */
+#celebrate{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9000;display:none;justify-content:center;align-items:center}
+#celebrate.show{display:flex;pointer-events:auto}
+#celebrate .msg{background:#fff;border-radius:20px;padding:36px 44px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3);animation:popIn .4s ease-out;max-width:360px;width:90%}
+@keyframes popIn{0%{transform:scale(.5);opacity:0}100%{transform:scale(1);opacity:1}}
+#celebrate .emoji{font-size:52px;margin-bottom:10px;display:block;animation:bounce 1s infinite alternate}
+@keyframes bounce{0%{transform:translateY(0)}100%{transform:translateY(-12px)}}
+#celebrate .title{font-size:22px;font-weight:900;color:#4F46E5;margin-bottom:6px}
+#celebrate .subt{font-size:14px;color:#6B7280;margin-bottom:16px}
+#celebrate .badge{font-size:16px;padding:6px 18px;background:var(--pri-bg);color:var(--pri);border-radius:20px;display:inline-block;font-weight:700}
+#celebrate .close-btn{margin-top:18px;padding:10px 32px;border:none;background:linear-gradient(135deg,#4F46E5,#7C3AED);color:#fff;font-size:15px;font-weight:700;border-radius:10px;cursor:pointer}
+
+/* ========== 管理员面板 ========== */
+#adminOverlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);z-index:9998;display:none;justify-content:center;align-items:flex-start;padding:40px 20px;overflow-y:auto}
+#adminOverlay.show{display:flex}
+#adminPanel{background:#fff;border-radius:16px;padding:28px 32px;max-width:900px;width:100%;position:relative}
+#adminPanel h2{font-size:20px;color:#4F46E5;margin-bottom:4px}
+#adminPanel .sub{font-size:13px;color:#6B7280;margin-bottom:20px}
+#adminClose{position:absolute;top:16px;right:20px;background:none;border:none;font-size:22px;cursor:pointer;color:#9CA3AF}
+#adminClose:hover{color:#EF4444}
+#adminPwdBox{margin-bottom:20px}
+#adminPwdBox input{padding:8px 14px;border:2px solid #E5E7EB;border-radius:8px;font-size:15px;width:200px;outline:none}
+#adminPwdBox input:focus{border-color:#4F46E5}
+#adminPwdBox button{padding:8px 20px;background:var(--pri);color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;margin-left:8px}
+#adminPwdErr{color:#EF4444;font-size:13px;margin-top:6px;display:none}
+#adminContent{display:none}
+.admin-summary{display:flex;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.admin-card{background:var(--pri-bg);border-radius:12px;padding:14px 20px;min-width:140px}
+.admin-card .num{font-size:28px;font-weight:900;color:var(--pri)}
+.admin-card .label{font-size:12px;color:var(--tx-l)}
+.admin-table-wrap{overflow-x:auto;margin-top:16px}
+.admin-table{width:100%;border-collapse:collapse;font-size:13px}
+.admin-table th{background:var(--pri);color:#fff;padding:8px 10px;text-align:center;position:sticky;top:0}
+.admin-table td{padding:7px 10px;border-bottom:1px solid var(--bd);text-align:center}
+.admin-table tr:hover td{background:var(--pri-bg)}
+.admin-table .name{text-align:left;font-weight:600}
+.admin-table .passed-y{color:var(--ok);font-weight:700}
+.admin-table .passed-n{color:var(--tx-l)}
+.admin-table .rank-cell{font-size:14px}
+.admin-refresh{padding:8px 18px;background:var(--ok);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;margin-bottom:12px}
+.admin-refresh:hover{opacity:.85}
+.admin-export{padding:8px 18px;background:#8B5CF6;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;margin-bottom:12px;margin-left:8px}
+.admin-export:hover{opacity:.85}
+.admin-reset{padding:4px 10px;background:var(--no);color:#fff;border:none;border-radius:6px;font-size:12px;cursor:pointer}
+.admin-reset:hover{opacity:.8}
+
+/* ========== 用户信息栏 ========== */
+#userBar{background:linear-gradient(90deg,#4F46E5,#7C3AED);color:#fff;padding:10px 20px;display:none;align-items:center;justify-content:space-between;font-size:14px;position:sticky;top:0;z-index:200}
+#userBar .uname{font-weight:700;font-size:15px}
+#userBar .rank{font-size:14px;margin-left:12px;padding:3px 12px;background:rgba(255,255,255,.2);border-radius:20px}
+#logoutBtn{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);color:#fff;padding:5px 14px;border-radius:20px;cursor:pointer;font-size:13px;transition:.2s}
+#logoutBtn:hover{background:rgba(255,255,255,.35)}
+
+/* ========== 头部 ========== */
+.hd{color:#fff;padding:24px 20px 20px;text-align:center;display:none;background:url('school_bg.jpg') center/cover no-repeat;position:relative}
+.hd::before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(135deg,rgba(79,70,229,.88),rgba(124,58,237,.85) 50%,rgba(236,72,153,.8))}
+.hd>*{position:relative;z-index:1}
+.hd h1{font-size:20px;font-weight:900;margin-bottom:4px}
+.hd .sub{font-size:13px;opacity:.85}
+.hd .designer{font-size:11px;opacity:.6;margin-top:6px;letter-spacing:1px}
+
+/* ========== 进度条 ========== */
+.pw{background:var(--card);padding:12px 20px;border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:100;box-shadow:0 1px 3px rgba(0,0,0,.06);display:none}
+.pw .lbl{font-size:13px;color:var(--tx-l);margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.pw .rank-badge{font-size:13px;padding:2px 10px;border-radius:12px;font-weight:700}
+.pw .track{height:10px;background:#E5E7EB;border-radius:5px;overflow:hidden}
+.pw .fill{height:100%;background:linear-gradient(90deg,var(--pri),#7C3AED);border-radius:5px;transition:width .5s}
+.pw .txt{font-size:12px;color:var(--tx-l);margin-top:4px;text-align:right}
+
+/* ========== 关卡列表 ========== */
+.ct{padding:16px 20px 8px;font-size:16px;font-weight:700;color:var(--pri);border-bottom:2px solid var(--pri-bg);display:none}
+.ct-tips{padding:8px 20px 12px;font-size:13px;color:var(--tx-l);background:var(--pri-bg);margin:0 12px 12px;border-radius:8px;display:none}
+.lc{margin:10px 12px;border:2px solid var(--bd);border-radius:12px;overflow:hidden;background:var(--card);transition:.3s;display:none}
+.lc.locked{opacity:.4;filter:grayscale(.5);pointer-events:none}
+.lc.active{border-color:var(--pri);box-shadow:0 0 0 3px rgba(79,70,229,.12)}
+.lc.passed{border-color:var(--ok)}
+.lh{display:flex;align-items:center;padding:12px 16px;cursor:pointer;user-select:none}
+.lb{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;color:#fff;margin-right:12px;flex-shrink:0}
+.b1{background:#3B82F6}.b2{background:#8B5CF6}.b3{background:#F59E0B}.b4{background:#EF4444}
+.bl{background:#9CA3AF}.bp{background:var(--ok)}
+.lht{flex:1}.lht h3{font-size:15px;font-weight:700}.lht .ld{font-size:12px;color:var(--tx-l)}
+.ls{font-size:20px;margin-left:8px}
+.lbd{padding:0 16px 16px;display:none}.lc.open .lbd{display:block}
+.qc{background:#F9FAFB;border:1px solid var(--bd);border-radius:8px;padding:12px 14px;margin-bottom:10px}
+.qn{display:inline-block;background:var(--pri);color:#fff;width:24px;height:24px;border-radius:50%;text-align:center;line-height:24px;font-size:12px;font-weight:700;margin-right:8px;vertical-align:middle}
+.qc .qt{display:inline;font-size:14px;vertical-align:middle}
+.qh{font-size:12px;color:var(--warn);background:var(--warn-bg);padding:6px 10px;border-radius:6px;margin-top:8px}
+.aa{margin-top:8px;display:flex;align-items:center;gap:8px}
+.ai{border:1.5px solid var(--bd);border-radius:6px;padding:6px 10px;font-size:14px;width:200px;outline:none;transition:.2s}
+.ai:focus{border-color:var(--pri)}.ai.ok{border-color:var(--ok);background:var(--ok-bg)}.ai.no{border-color:var(--no);background:var(--no-bg)}
+.ai:disabled{background:#F3F4F6;cursor:not-allowed}
+.opts{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.ob{display:flex;align-items:center;gap:8px;padding:8px 12px;border:1.5px solid var(--bd);border-radius:8px;background:#fff;cursor:pointer;font-size:14px;text-align:left;transition:.15s}
+.ob:hover{border-color:var(--pri-l);background:var(--pri-bg)}
+.ob.sel{border-color:var(--pri);background:var(--pri-bg)}
+.ol{width:26px;height:26px;border-radius:50%;background:var(--pri-bg);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:var(--pri);flex-shrink:0}
+.ob.co{border-color:var(--ok);background:var(--ok-bg)}.ob.co .ol{background:var(--ok);color:#fff}
+.ob.wo{border-color:var(--no);background:var(--no-bg)}.ob.wo .ol{background:var(--no);color:#fff}
+.ob.dis{cursor:not-allowed;opacity:.6}
+.fb{margin-top:8px;padding:8px 12px;border-radius:8px;font-size:13px;display:none}
+.fb.show{display:block}
+.fb.fok{background:var(--ok-bg);color:#065F46;border:1px solid #A7F3D0}
+.fb.fno{background:var(--no-bg);color:#991B1B;border:1px solid #FCA5A5}
+.la{padding:8px 16px 14px;display:flex;gap:10px;align-items:center}
+.btn{padding:8px 20px;border-radius:8px;border:none;font-size:14px;font-weight:600;cursor:pointer;transition:.15s;color:#fff}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn1{background:var(--pri)}.btn1:hover{background:#4338CA}
+.btns{background:var(--ok)}
+.btnw{background:var(--warn)}
+.rb{margin:8px 16px;padding:12px 16px;border-radius:8px;font-size:14px;font-weight:600;display:none}
+.rb.show{display:block}
+.rb.rpass{background:var(--ok-bg);color:#065F46;border:1px solid #A7F3D0}
+.rb.rfail{background:var(--no-bg);color:#991B1B;border:1px solid #FCA5A5}
+.es{margin:8px 16px;padding:12px;background:var(--warn-bg);border:1px solid #FCD34D;border-radius:8px;display:none}
+.es.show{display:block}
+.es h4{font-size:14px;color:#92400E;margin-bottom:8px}
+@media print{.pw,.la,.btn,#userBar{display:none!important}.lbd{display:block!important}.lc{opacity:1!important;filter:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ========== 登录界面 ========== -->
+<div id="loginOverlay">
+  <div id="loginBox">
+    <h2>志成学校五年级数学闯关游戏<br><span style="font-size:16px;color:#7C3AED">（2107班）</span></h2>
+    <div class="sub">输入你的名字，开始挑战吧！</div>
+    <input type="text" id="usernameInput" placeholder="输入你的名字（随便写～）" maxlength="20" onkeydown="if(event.key==='Enter')doLogin()">
+    <div class="hint">可以是真名、昵称、英文名……随便什么都可以 😊</div>
+    <button id="loginBtn" onclick="doLogin()">🎮 开始闯关！</button>
+    <div id="loginErr">请输入名字哦～</div>
+    <div id="adminEntry" onclick="showAdmin()">🔧 管理员入口</div>
+    <div class="designer-tag">—— 课件设计：陈老师 ——</div>
+  </div>
+</div>
+
+<!-- ========== 撒花特效 ========== -->
+<canvas id="confettiCanvas"></canvas>
+
+<!-- ========== 通关庆祝弹窗 ========== -->
+<div id="celebrate">
+  <div class="msg">
+    <span class="emoji" id="ceEmoji">🎉</span>
+    <div class="title" id="ceTitle">恭喜通关！</div>
+    <div class="subt" id="ceSubt">你太厉害了！</div>
+    <div class="badge" id="ceBadge">🥉 青铜新秀</div>
+    <br>
+    <button class="close-btn" onclick="closeCelebrate()">继续闯关 💪</button>
+  </div>
+</div>
+
+<!-- ========== 管理员面板 ========== -->
+<div id="adminOverlay">
+  <div id="adminPanel">
+    <button id="adminClose" onclick="closeAdmin()">&times;</button>
+    <h2>📊 后台管理 · 2107班</h2>
+    <div class="sub">查看所有学生的闯关进度</div>
+    <div id="adminPwdBox">
+      <input type="password" id="adminPwd" placeholder="输入管理员密码" onkeydown="if(event.key==='Enter')checkAdminPwd()">
+      <button onclick="checkAdminPwd()">确认</button>
+      <div id="adminPwdErr">密码错误，请重试！</div>
+    </div>
+    <div id="adminContent">
+      <div class="admin-summary" id="adminSummary"></div>
+      <button class="admin-refresh" onclick="renderAdminTable()">🔄 刷新数据</button>
+      <button class="admin-export" onclick="exportAdminData()">📥 导出数据</button>
+      <div class="admin-table-wrap" id="adminTableWrap"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 用户信息栏 ========== -->
+<div id="userBar">
+  <div><span id="ubName">--</span><span class="rank" id="ubRank">--</span></div>
+  <button id="logoutBtn" onclick="doLogout()">切换用户</button>
+</div>
+
+<!-- ========== 主界面头部 ========== -->
+<div class="hd" id="mainHd">
+  <h1>志成学校五年级数学闯关游戏（2107班）</h1>
+  <div class="sub">每关全对才能解锁下一关，失败会获得加练机会！</div>
+  <div class="designer">—— 课件设计：陈老师 ——</div>
+</div>
+
+<!-- ========== 进度条 ========== -->
+<div class="pw" id="mainPw">
+  <div class="lbl">
+    <span>闯关进度</span>
+    <span class="rank-badge" id="rankBadge">🥉 青铜新秀</span>
+  </div>
+  <div class="track"><div class="fill" id="pFill"></div></div>
+  <div class="txt" id="pTxt">第1关 / 共16关</div>
+</div>
+
+<div id="CL"></div>
+
+<footer style="text-align:center;padding:16px;font-size:11px;color:#9CA3AF;letter-spacing:1px;display:none" id="ftTag">—— 课件设计：陈老师 · 志成学校2107班 ——</footer>
+
+<script>
+var chapters = [
+{
+    "title": "第三章 · 简易方程",
+    "tips": "方程的核心是天平模型——等号两边做同样的操作，天平永远平衡。",
+    "levels": [
+      {
+        "name": "第一关：用字母表示数",
+        "desc": "学会用字母表示数和数量关系",
+        "level": 1,
+        "questions": [
+          {
+            "type": "choice",
+            "content": "练习本每本a元，买5本应付？",
+            "options": [
+              "5a元",
+              "a+5元",
+              "a/5元",
+              "5/a元"
+            ],
+            "answer": 0,
+            "hint": "总价=单价x数量。数字写在字母前面。",
+            "explanation": "5a元。数字写前面，乘号省略。"
+          },
+          {
+            "type": "fill",
+            "content": "b的3倍与c的和，写作______。",
+            "answer": [
+              "3b+c"
+            ],
+            "hint": "3b+c。加号减号不能省略。",
+            "explanation": "3b+c。只有乘号能省略。"
+          },
+          {
+            "type": "choice",
+            "content": "长方形长a cm，宽比长短3cm，宽是？",
+            "options": [
+              "3a",
+              "(a-3)",
+              "(a+3)",
+              "a-3"
+            ],
+            "answer": 1,
+            "hint": "宽=a-3，加单位要加括号。",
+            "explanation": "宽=(a-3)cm。"
+          },
+          {
+            "type": "fill",
+            "content": "a=5，b=3时，2a+b2=______。",
+            "answer": [
+              "19"
+            ],
+            "hint": "2x5+3x3=10+9=19。注意b2是bx b。",
+            "explanation": "b2是b乘b不是2乘b！2x5+9=19。"
+          }
+        ],
+        "extra": [
+          {
+            "type": "fill",
+            "content": "三位数百位a，十位b，个位c，这个数=______。",
+            "answer": [
+              "100a+10b+c"
+            ],
+            "hint": "百位代表几百，十位代表几十。",
+            "explanation": "如a=3,b=5,c=7则357。"
+          }
+        ]
+      },
+      {
+        "name": "第二关：解方程",
+        "desc": "理解等式性质，学会解简单方程",
+        "level": 2,
+        "questions": [
+          {
+            "type": "fill",
+            "content": "x+7=15，x=______。",
+            "answer": [
+              "8"
+            ],
+            "hint": "两边同时减7：x=15-7。",
+            "explanation": "x=8。检验：8+7=15"
+          },
+          {
+            "type": "fill",
+            "content": "3x=24，x=______。",
+            "answer": [
+              "8"
+            ],
+            "hint": "两边同时除以3：x=24/3。",
+            "explanation": "x=8。检验：3x8=24"
+          },
+          {
+            "type": "choice",
+            "content": "x-5=12的解是？",
+            "options": [
+              "x=7",
+              "x=17",
+              "x=60",
+              "x=-7"
+            ],
+            "answer": 1,
+            "hint": "两边同时加5。",
+            "explanation": "x=17。检验：17-5=12"
+          },
+          {
+            "type": "fill",
+            "content": "2x-3=11，x=______。",
+            "answer": [
+              "7"
+            ],
+            "hint": "2x=14，x=7。",
+            "explanation": "x=7。检验：2x7-3=11"
+          }
+        ],
+        "extra": [
+          {
+            "type": "fill",
+            "content": "x/4=9，x=______。",
+            "answer": [
+              "36"
+            ],
+            "hint": "两边同时乘4。",
+            "explanation": "x=36。"
+          }
+        ]
+      },
+      {
+        "name": "第三关：列方程解应用题",
+        "desc": "找出等量关系，列方程解决问题",
+        "level": 3,
+        "questions": [
+          {
+            "type": "choice",
+            "content": "小明有x元，花28元剩42元。方程是？",
+            "options": [
+              "x+28=42",
+              "x-28=42",
+              "28-x=42",
+              "x=28+42"
+            ],
+            "answer": 1,
+            "hint": "原来的-花掉的=剩下的。",
+            "explanation": "x-28=42，x=70元。"
+          },
+          {
+            "type": "fill",
+            "content": "一个数的3倍是45，这个数是______。",
+            "answer": [
+              "15"
+            ],
+            "hint": "3x=45，x=45/3=15。",
+            "explanation": "x=15。"
+          },
+          {
+            "type": "choice",
+            "content": "爸爸38岁，比儿子年龄的3倍多2岁，儿子几岁？方程是？",
+            "options": [
+              "3x+2=38",
+              "3x-2=38",
+              "x+6=38",
+              "38-3x=2"
+            ],
+            "answer": 0,
+            "hint": "儿子x3+2=爸爸年龄。",
+            "explanation": "3x+2=38，x=12岁。"
+          },
+          {
+            "type": "fill",
+            "content": "甲乙相距360km，车速x km/h，4小时到达。方程：______",
+            "answer": [
+              "4x=360"
+            ],
+            "hint": "速度x时间=路程。",
+            "explanation": "4x=360，x=90km/h。"
+          }
+        ],
+        "extra": [
+          {
+            "type": "fill",
+            "content": "买x盒粉笔每盒50支，用120支剩380支。方程：______，x=______。",
+            "answer": [
+              "50x-120=380",
+              "10"
+            ],
+            "hint": "总-用的=剩的。",
+            "explanation": "50x=500，x=10盒。"
+          }
+        ]
+      },
+      {
+        "name": "第四关：方程综合挑战",
+        "desc": "综合运用方程解决实际问题",
+        "level": 4,
+        "questions": [
+          {
+            "type": "fill",
+            "content": "两个相邻自然数和是97，较大数是______。",
+            "answer": [
+              "49"
+            ],
+            "hint": "设较大x，x+(x-1)=97，2x=98。",
+            "explanation": "较大数=49。48+49=97。"
+          },
+          {
+            "type": "choice",
+            "content": "长方形周长36cm，长是宽的2倍，宽是？",
+            "options": [
+              "6cm",
+              "12cm",
+              "9cm",
+              "18cm"
+            ],
+            "answer": 0,
+            "hint": "设宽x，长2x。2x(2x+x)=36，6x=36。",
+            "explanation": "宽=6cm，长=12cm。"
+          },
+          {
+            "type": "fill",
+            "content": "计划每天修x米，20天完成。实际每天多修5米，15天完成。路长______米。",
+            "answer": [
+              "300"
+            ],
+            "hint": "20x=15(x+5)，x=15，路长=300。",
+            "explanation": "路长不变：20x15=300米。"
+          },
+          {
+            "type": "choice",
+            "content": "鸡兔同笼，35个头94只脚，兔有几只？",
+            "options": [
+              "12只",
+              "23只",
+              "11只",
+              "24只"
+            ],
+            "answer": 0,
+            "hint": "设兔x只，鸡(35-x)只。4x+2(35-x)=94",
+            "explanation": "4x+70-2x=94，2x=24，x=12只兔。"
+          }
+        ],
+        "extra": [
+          {
+            "type": "fill",
+            "content": "一个两位数，十位是个位的2倍，两数和12，这个数是______。",
+            "answer": [
+              "84"
+            ],
+            "hint": "设个位x，十位2x，x+2x=12，x=4，十位=8。",
+            "explanation": "84。验证：8+4=12，8=4x2。"
+          }
+        ]
+      }
+    ]
+  },
+{
+    "title": "第四章 · 分数的意义和性质",
+    "tips": "分母表示分了几份，分子表示取了几份。约分和通分是核心技能！",
+    "levels": [
+      {
+        "name": "第一关：分数的意义",
+        "desc": "理解分数的意义，掌握分数单位",
+        "level": 1,
+        "questions": [
+          {
+            "type": "choice",
+            "content": "蛋糕平均分成5份，每份是？",
+            "options": [
+              "1/5",
+              "1/2",
+              "5/1",
+              "5/5"
+            ],
+            "answer": 0,
+            "hint": "平均分成5份，每份1/5。",
+            "explanation": "每份是1/5。"
+          },
+          {
+            "type": "fill",
+            "content": "3/7的分数单位是______，它有______个这样的单位。",
+            "answer": [
+              "1/7",
+              "3"
+            ],
+            "hint": "分数单位=1/分母。3/7表示3个1/7。",
+            "explanation": "分数单位=1/7，有3个。"
+          },
+          {
+            "type": "choice",
+            "content": "下面正确的是？",
+            "options": [
+              "分母越大分数越大",
+              "分母越大分数单位越小",
+              "分子越大分数越大",
+              "分数单位是1/2的分数只有1/2"
+            ],
+            "answer": 1,
+            "hint": "分数单位=1/分母，分母越大它越小。",
+            "explanation": "分母越大，分数单位越小（如1/2>1/100）。"
+          },
+          {
+            "type": "fill",
+            "content": "男生20人，女生25人，男生是女生的______（最简分数）。",
+            "answer": [
+              "4/5"
+            ],
+            "hint": "20/25=4/5。",
+            "explanation": "A是B的几分之几=A/B，要约分。"
+          }
+        ],
+        "extra": [
+          {
+            "type": "choice",
+            "content": "12支铅笔平均分给3人，每人得这些铅笔的？",
+            "options": [
+              "1/3",
+              "1/4",
+              "3/12",
+              "4/12"
+            ],
+            "answer": 0,
+            "hint": "把12支看作单位1，平均分3人，每人1/3。",
+            "explanation": "每人得1/3（分率），注意不是4/12（具体数量）。"
+          }
+        ]
+      },
+      {
+        "name": "第二关：真假分数与约分",
+        "desc": "区分真分数和假分数，掌握约分方法",
+        "level": 2,
+        "questions": [
+          {
+            "type": "choice",
+            "content": "下面哪个是真分数？",
+            "options": [
+              "5/3",
+              "7/7",
+              "2/5",
+              "11/3"
+            ],
+            "answer": 2,
+            "hint": "真分数：分子<分母。",
+            "explanation": "2/5是真分数（2<5）。"
+          },
+          {
+            "type": "fill",
+            "content": "6/8约成最简分数是______。",
+            "answer": [
+              "3/4"
+            ],
+            "hint": "6和8最大公因数是2。",
+            "explanation": "6/8=3/4。"
+          },
+          {
+            "type": "choice",
+            "content": "与2/3相等的是？",
+            "options": [
+              "4/5",
+              "6/9",
+              "8/15",
+              "10/15"
+            ],
+            "answer": 1,
+            "hint": "2/3=(2x3)/(3x3)=6/9。",
+            "explanation": "2/3=6/9（分子分母同乘3）。"
+          },
+          {
+            "type": "fill",
+            "content": "假分数7/3化成带分数是______。",
+            "answer": [
+              "2又1/3"
+            ],
+            "hint": "7/3=2余1=2又1/3。",
+            "explanation": "分子/分母=商又余数/分母。"
+          }
+        ],
+        "extra": [
+          {
+            "type": "fill",
+            "content": "12/18约成最简分数=______。",
+            "answer": [
+              "2/3"
+            ],
+            "hint": "最大公因数6。",
+            "explanation": "12/18=2/3。"
+          }
+        ]
+      },
+      {
+        "name": "第三关：通分与比较大小",
+        "desc": "掌握通分方法，会比较异分母分数大小",
+        "level": 3,
+        "questions": [
+          {
+            "type": "choice",
+            "content": "2/3和3/4比较？",
+            "options": [
+              "2/3>3/4",
+              "2/3<3/4",
+              "2/3=3/4",
+              "无法比较"
+            ],
+            "answer": 1,
+            "hint": "通分到12：2/3=8/12，3/4=9/12。",
+            "explanation": "8/12<9/12，所以2/3<3/4。"
+          },
+          {
+            "type": "fill",
+            "content": "1/2和1/3通分后是______和______。",
+            "answer": [
+              "3/6",
+              "2/6"
+            ],
+            "hint": "最小公倍数6。1/2=3/6，1/3=2/6。",
+            "explanation": "公分母取最小公倍数。"
+          },
+          {
+            "type": "choice",
+            "content": "1/2、2/3、3/4、4/5中最大的是？",
+            "options": [
+              "1/2",
+              "2/3",
+              "3/4",
+              "4/5"
+            ],
+            "answer": 3,
+            "hint": "与1的差：1/2、1/3、1/4、1/5，差越小越大。",
+            "explanation": "4/5最大。规律：分子比分母小1时，分母越大分数越大。"
+          },
+          {
+            "type": "fill",
+            "content": "张师傅1/4小时，李师傅1/5小时，______师傅更快。",
+            "answer": [
+              "李"
+            ],
+            "hint": "用时少的更快。1/5<1/4。",
+            "explanation": "李师傅12分钟<张师傅15分钟。"
+          }
+        ],
+        "extra": [
+          {
+            "type": "choice",
+            "content": "甲数的2/3等于乙数的3/4，甲数（）乙数。",
+            "options": [
+              ">",
+              "<",
+              "=",
+              "无法确定"
+            ],
+            "answer": 0,
+            "hint": "甲/乙=(3/4)/(2/3)=9/8>1。",
+            "explanation": "甲>乙。乘的分数越大原数越小。"
+          }
+        ]
+      },
+      {
+        "name": "第四关：分数综合应用",
+        "desc": "综合运用分数的意义、约分、通分解决问题",
+        "level": 4,
+        "questions": [
+          {
+            "type": "fill",
+            "content": "分子分母和是45，约分后是4/5，原分数是______。",
+            "answer": [
+              "20/25"
+            ],
+            "hint": "原分数=4k/5k，4k+5k=45，k=5。",
+            "explanation": "原分数=20/25。验证：20+25=45，20/25=4/5。"
+          },
+          {
+            "type": "choice",
+            "content": "5/8、7/12、11/20、3/4中最小的是？",
+            "options": [
+              "5/8",
+              "7/12",
+              "11/20",
+              "3/4"
+            ],
+            "answer": 2,
+            "hint": "通分到120：11/20=66/120最小。",
+            "explanation": "最小的是11/20。"
+          },
+          {
+            "type": "fill",
+            "content": "竹竿入泥1/6，水中1/2，露出______（最简分数）。",
+            "answer": [
+              "1/3"
+            ],
+            "hint": "1-1/6-3/6=2/6=1/3。",
+            "explanation": "露出=1/3。"
+          },
+          {
+            "type": "choice",
+            "content": "男生24人、女生28人，男生占全年级的？",
+            "options": [
+              "6/13",
+              "7/13",
+              "24/28",
+              "28/52"
+            ],
+            "answer": 0,
+            "hint": "全年级52人，24/52=6/13。",
+            "explanation": "结果要约分成最简分数！"
+          }
+        ],
+        "extra": [
+          {
+            "type": "fill",
+            "content": "第一堆3/4吨，比第二堆重1/5吨，两堆共______吨。",
+            "answer": [
+              "11/10",
+              "1.1",
+              "1又1/10"
+            ],
+            "hint": "第二堆=3/4-1/5=11/20吨，共重=15/20+11/20=26/20=13/10吨。",
+            "explanation": "13/10=1.3吨。注意1/5有单位，是具体数量！"
+          }
+        ]
+      }
+    ]
+  },
+{
+    "title": "第一章 · 长方体和正方体",
+    "tips": "用实物积木动手操作，先画草图再算，空间想象弱的同学一定要动手！",
+    "levels": [
+      {
+        "name": "第一关：认识图形",
+        "desc": "从基本特征入手，认识长方体和正方体",
+        "level": 1,
+        "questions": [
+          {
+            "type": "choice",
+            "content": "长方体有几个面？",
+            "options": [
+              "4个",
+              "6个",
+              "8个",
+              "12个"
+            ],
+            "answer": 1,
+            "hint": "想一想鞋盒有几个面？上、下、前、后、左、右",
+            "explanation": "长方体有6个面：上下面、前后面、左右面。"
+          },
+          {
+            "type": "choice",
+            "content": "正方体有几条棱（边）？",
+            "options": [
+              "6条",
+              "8条",
+              "10条",
+              "12条"
+            ],
+            "answer": 3,
+            "hint": "棱就是两个面的交线，上下各4条，再加竖直4条。",
+            "explanation": "正方体有12条棱，每4条一组，12条棱长度相等。"
+          },
+          {
+            "type": "choice",
+            "content": "长方体棱长总和公式是？",
+            "options": [
+              "长+宽+高",
+              "（长+宽+高）x2",
+              "（长+宽+高）x4",
+              "长x宽x高"
+            ],
+            "answer": 2,
+            "hint": "长方体有4条长、4条宽、4条高，所以x4。",
+            "explanation": "棱长总和 = （长+宽+高）x4。"
+          },
+          {
+            "type": "fill",
+            "content": "一个正方体棱长为6cm，它的棱长总和是______cm。",
+            "answer": [
+              "72"
+            ],
+            "hint": "正方体12条棱，每条6cm，12x6=？",
+            "explanation": "12x6=72cm。"
+          }
+        ],
+        "extra": [
+          {
+            "type": "choice",
+            "content": "正方体有几个顶点？",
+            "options": [
+              "4个",
+              "6个",
+              "8个",
+              "12个"
+            ],
+            "answer": 2,
+            "hint": "上面4个角，下面4个角。",
+            "explanation": "正方体有8个顶点。"
+          },
+          {
+            "type": "fill",
+            "content": "长方体棱长总和72cm，长+宽+高=______cm。",
+            "answer": [
+              "18"
+            ],
+            "hint": "棱长总和=（长+宽+高）x4，所以长+宽+高=72/4",
+            "explanation": "72/4=18cm。"
+          }
+        ]
+      },
+      {
+        "name": "第二关：表面积计算",
+        "desc": "掌握长方体和正方体表面积的计算",
+        "level": 2,
+        "questions": [
+          {
+            "type": "choice",
+            "content": "长方体表面积公式是？",
+            "options": [
+              "棱长x棱长x6",
+              "（长x宽+长x高+宽x高）x2",
+              "长x宽x高",
+              "棱长x12"
+            ],
+            "answer": 1,
+            "hint": "表面积是6个面的面积之和。",
+            "explanation": "长方体表面积 = （长x宽+长x高+宽x高）x2。"
+          },
+          {
+            "type": "fill",
+            "content": "棱长5cm的正方体，表面积是______cm2。",
+            "answer": [
+              "150"
+            ],
+            "hint": "5x5x6=？",
+            "explanation": "5x5x6=150cm2。"
+          },
+          {
+            "type": "choice",
+            "content": "长3cm、宽3cm、高5cm的长方体，表面积是？",
+            "options": [
+              "63cm2",
+              "78cm2",
+              "114cm2",
+              "96cm2"
+            ],
+            "answer": 1,
+            "hint": "（3x3+3x5+3x5）x2=78",
+            "explanation": "（3x3+3x5+3x5）x2=39x2=78cm2。"
+          },
+          {
+            "type": "fill",
+            "content": "无盖长方体鱼缸，长8dm、宽5dm、高4dm，需______dm2玻璃。",
+            "answer": [
+              "144"
+            ],
+            "hint": "无盖=少一个上面。",
+            "explanation": "184-8x5=144dm2。"
+          }
+        ],
+        "extra": [
+          {
+            "type": "fill",
+            "content": "棱长7cm的正方体，表面积是______cm2。",
+            "answer": [
+              "294"
+            ],
+            "hint": "7x7x6=？",
+            "explanation": "7x7=49，49x6=294cm2。"
+          }
+        ]
+      },
+      {
+        "name": "第三关：体积与容积",
+        "desc": "理解体积概念，掌握体积和容积的计算",
+        "level": 3,
+        "questions": [
+          {
+            "type": "choice",
+            "content": "长方体的体积公式是？",
+            "options": [
+              "棱长x棱长x6",
+              "（长+宽+高）x2",
+              "长x宽x高",
+              "棱长x棱长x棱长"
+            ],
+            "answer": 2,
+            "hint": "体积=底面积x高，也=长x宽x高。",
+            "explanation": "长方体体积=长x宽x高。"
+          },
+          {
+            "type": "fill",
+            "content": "长10cm、宽5cm、高2cm的长方体，体积是______cm3。",
+            "answer": [
+              "100"
+            ],
+            "hint": "10x5x2=？",
+            "explanation": "10x5x2=100cm3。"
+          },
+          {
+            "type": "choice",
+            "content": "1升等于多少立方厘米？",
+            "options": [
+              "1cm3",
+              "10cm3",
+              "100cm3",
+              "1000cm3"
+            ],
+            "answer": 3,
+            "hint": "1升=1立方分米=1000立方厘米。",
+            "explanation": "1L=1dm3=1000cm3。"
+          },
+          {
+            "type": "fill",
+            "content": "棱长5dm的正方体水箱，容积是______L。",
+            "answer": [
+              "125"
+            ],
+            "hint": "5x5x5=？，1dm3=1L。",
+            "explanation": "5x5x5=125dm3=125L。"
+          }
+        ],
+        "extra": [
+          {
+            "type": "choice",
+            "content": "长4m、宽3m、深2m的水池，容积是？",
+            "options": [
+              "24L",
+              "240L",
+              "24000L",
+              "24000mL"
+            ],
+            "answer": 2,
+            "hint": "4x3x2=24m3，1m3=1000L。",
+            "explanation": "24m3=24000L。"
+          }
+        ]
+      },
+      {
+        "name": "第四关：表面涂色专题",
+        "desc": "挑战难点！掌握表面涂色正方体的规律",
+        "level": 4,
+        "questions": [
+          {
+            "type": "choice",
+            "content": "n=3的正方体涂色后切割，3面涂色有几个？",
+            "options": [
+              "4个",
+              "8个",
+              "12个",
+              "6个"
+            ],
+            "answer": 1,
+            "hint": "3面涂色在顶点，正方体有几个顶点？",
+            "explanation": "永远是8个（n>=2时）。"
+          },
+          {
+            "type": "choice",
+            "content": "n=4的正方体涂色后切割，2面涂色有几个？",
+            "options": [
+              "8个",
+              "12个",
+              "24个",
+              "36个"
+            ],
+            "answer": 2,
+            "hint": "2面涂色=12x(n-2)=12x2=24。",
+            "explanation": "2面涂色=12x(n-2)。"
+          },
+          {
+            "type": "fill",
+            "content": "n=5时，1面涂色有______个，没涂色有______个。",
+            "answer": [
+              "54",
+              "27"
+            ],
+            "hint": "1面=6x(n-2)2，没涂色=(n-2)3",
+            "explanation": "1面=6x9=54个。没涂色=27个。验算：8+36+54+27=125=5^3"
+          },
+          {
+            "type": "fill",
+            "content": "n=6时，2面涂色有______个。",
+            "answer": [
+              "48"
+            ],
+            "hint": "12x(n-2)=12x4=？",
+            "explanation": "12x4=48个。"
+          }
+        ],
+        "extra": [
+          {
+            "type": "fill",
+            "content": "n=10时：3面______个，2面______个，1面______个，没涂色______个。",
+            "answer": [
+              "8",
+              "96",
+              "384",
+              "512"
+            ],
+            "hint": "3面=8；2面=12x8；1面=6x64；没涂色=512",
+            "explanation": "8+96+384+512=1000=10^3"
+          }
+        ]
+      }
+    ]
+  },
+{
+    "title": "第二章 · 分数乘法",
+    "tips": "分数乘法关键：先约分再乘！分子乘分子、分母乘分母。",
+    "levels": [
+      {
+        "name": "第一关：分数x整数",
+        "desc": "掌握分数乘整数的意义和计算方法",
+        "level": 1,
+        "questions": [
+          {
+            "type": "choice",
+            "content": "3 x 2/5 = ？",
+            "options": [
+              "2/15",
+              "6/5",
+              "5/6",
+              "6/15"
+            ],
+            "answer": 1,
+            "hint": "分数x整数：分子x整数/分母。",
+            "explanation": "3x2/5=6/5=1又1/5。"
+          },
+          {
+            "type": "fill",
+            "content": "5 x 3/7 = ______（填假分数）",
+            "answer": [
+              "15/7"
+            ],
+            "hint": "5x3/7=(5x3)/7=15/7",
+            "explanation": "5x3/7=15/7=2又1/7。"
+          },
+          {
+            "type": "choice",
+            "content": "一袋糖重2/3kg，3袋共重？",
+            "options": [
+              "2/9kg",
+              "1kg",
+              "2kg",
+              "6/3kg"
+            ],
+            "answer": 2,
+            "hint": "2/3x3=？先约分！",
+            "explanation": "2/3x3=2kg。3和分母3约掉。"
+          },
+          {
+            "type": "fill",
+            "content": "等边三角形边长3/4m，周长是______m。",
+            "answer": [
+              "9/4",
+              "2又1/4"
+            ],
+            "hint": "3/4x3=？",
+            "explanation": "3/4x3=9/4=2又1/4m。"
+          }
+        ],
+        "extra": [
+          {
+            "type": "fill",
+            "content": "10 x 2/5 = ______（先约分！）",
+            "answer": [
+              "4"
+            ],
+            "hint": "10和5约分：10/5=2，2x2=4。",
+            "explanation": "先约分再算更简单！"
+          }
+        ]
+      },
+      {
+        "name": "第二关：分数x分数",
+        "desc": "理解分数乘分数的意义，掌握计算方法",
+        "level": 2,
+        "questions": [
+          {
+            "type": "choice",
+            "content": "2/3 x 3/4 = ？",
+            "options": [
+              "6/12",
+              "5/7",
+              "1/2",
+              "6/7"
+            ],
+            "answer": 2,
+            "hint": "先约分：分母3和分子3约掉。",
+            "explanation": "2/3x3/4=2/4=1/2。"
+          },
+          {
+            "type": "fill",
+            "content": "1/2 x 1/3 = ______",
+            "answer": [
+              "1/6"
+            ],
+            "hint": "1x1=1，2x3=6。",
+            "explanation": "1/2x1/3=1/6。"
+          },
+          {
+            "type": "choice",
+            "content": "下面结果大于1的是？",
+            "options": [
+              "2/3x3/4",
+              "4/5x5/4",
+              "1/2x1/3",
+              "3/7x2/5"
+            ],
+            "answer": 1,
+            "hint": "倒数相乘等于1，其他都小于1。",
+            "explanation": "4/5x5/4=20/20=1。"
+          },
+          {
+            "type": "fill",
+            "content": "长方形长3/4m，宽是长的2/3，面积______m2。",
+            "answer": [
+              "3/8"
+            ],
+            "hint": "宽=3/4x2/3=1/2，面积=3/4x1/2=3/8",
+            "explanation": "面积=3/8m2。"
+          }
+        ],
+        "extra": [
+          {
+            "type": "fill",
+            "content": "5/6 x 3/10 = ______（先约分）",
+            "answer": [
+              "1/4"
+            ],
+            "hint": "5和10约，6和3约。",
+            "explanation": "5/6x3/10=1/4。"
+          }
+        ]
+      },
+      {
+        "name": "第三关：分数连乘",
+        "desc": "掌握分数连乘和简便运算",
+        "level": 3,
+        "questions": [
+          {
+            "type": "fill",
+            "content": "2/5 x 3/4 x 5/6 = ______（先约分）",
+            "answer": [
+              "1/4"
+            ],
+            "hint": "5约掉，2和6约，剩下1/1x3/4x1/3=1/4。",
+            "explanation": "先约分再乘，得1/4。"
+          },
+          {
+            "type": "choice",
+            "content": "a>0时，结果最大的是？",
+            "options": [
+              "ax3/4",
+              "ax5/4",
+              "ax1",
+              "ax4/5"
+            ],
+            "answer": 1,
+            "hint": "乘大于1的数结果变大。",
+            "explanation": "5/4>1，所以ax5/4>a。"
+          },
+          {
+            "type": "fill",
+            "content": "99 x 4/5 = ______（简便方法）",
+            "answer": [
+              "79又1/5",
+              "396/5"
+            ],
+            "hint": "99=100-1，(100-1)x4/5=80-4/5=79又1/5。",
+            "explanation": "分配律简便计算。"
+          },
+          {
+            "type": "fill",
+            "content": "1/2 x 2/3 x 3/4 x 4/5 = ______（观察规律）",
+            "answer": [
+              "1/5"
+            ],
+            "hint": "相邻分子分母约分，中间全部约掉。",
+            "explanation": "最后只剩1/5。"
+          }
+        ],
+        "extra": [
+          {
+            "type": "fill",
+            "content": "3/4 x 8/9 x 2 = ______",
+            "answer": [
+              "4/3",
+              "1又1/3"
+            ],
+            "hint": "先约分：3和9约，8和4约。",
+            "explanation": "3/4x8/9x2=4/3=1又1/3。"
+          }
+        ]
+      },
+      {
+        "name": "第四关：分数乘法应用题",
+        "desc": "用分数乘法解决实际问题",
+        "level": 4,
+        "questions": [
+          {
+            "type": "fill",
+            "content": "一袋米重20kg，吃了2/5，吃了______kg。",
+            "answer": [
+              "8"
+            ],
+            "hint": "20x2/5=？",
+            "explanation": "20x2/5=8kg。求几分之几用乘法。"
+          },
+          {
+            "type": "choice",
+            "content": "120页的书，第一天看1/4，第二天看剩下的1/3，第二天看多少页？",
+            "options": [
+              "30页",
+              "40页",
+              "20页",
+              "60页"
+            ],
+            "answer": 0,
+            "hint": "第一天剩90页，第二天90x1/3=30页。",
+            "explanation": "第二天看的是剩下的1/3，不是全书的1/3！"
+          },
+          {
+            "type": "fill",
+            "content": "绳子12m，第一次用1/3，第二次用剩下的1/2，还剩______m。",
+            "answer": [
+              "4"
+            ],
+            "hint": "12x(1-1/3)x(1-1/2)=12x2/3x1/2=4m",
+            "explanation": "还剩4m。"
+          },
+          {
+            "type": "choice",
+            "content": "甲数是乙数的4/5，乙数是丙数的3/4，甲数是丙数的几分之几？",
+            "options": [
+              "3/5",
+              "4/3",
+              "5/4",
+              "7/9"
+            ],
+            "answer": 0,
+            "hint": "甲=丙x3/4x4/5=丙x3/5。",
+            "explanation": "答案是3/5。"
+          }
+        ],
+        "extra": [
+          {
+            "type": "fill",
+            "content": "男工30人，女工是男工的5/6，全车间______人。",
+            "answer": [
+              "55"
+            ],
+            "hint": "女工=30x5/6=25，总共55人。",
+            "explanation": "注意问的是全车间！"
+          }
+        ]
+      }
+    ]
+  }
+];
+  </script>
+  <script>
+var S={}, ans={}, sub={};
+var LETTERS=['A','B','C','D','E'];
+var currentUser='';
+var ADMIN_PWD='2107'; // 管理员密码
+
+/* ========== 级别系统 ========== */
+var RANKS=[
+  {name:'🥉 青铜新秀',  need:0,  emoji:'🥉'},
+  {name:'🥈 白银学徒',  need:4,  emoji:'🥈'},
+  {name:'🥇 黄金战士',  need:8,  emoji:'🥇'},
+  {name:'💎 铂金大师',  need:12, emoji:'💎'},
+  {name:'👑 数学王者',  need:16, emoji:'👑'}
+];
+function getRank(passed){
+  var r=RANKS[0];
+  for(var i=RANKS.length-1;i>=0;i--){
+    if(passed>=RANKS[i].need){r=RANKS[i];break;}
+  }
+  return r;
+}
+
+/* ========== 管理员功能 ========== */
+function showAdmin(){
+  document.getElementById('adminOverlay').classList.add('show');
+  document.getElementById('adminPwd').value='';
+  document.getElementById('adminPwdBox').style.display='block';
+  document.getElementById('adminContent').style.display='none';
+  document.getElementById('adminPwdErr').style.display='none';
+  document.getElementById('adminPwd').focus();
+}
+function closeAdmin(){
+  document.getElementById('adminOverlay').classList.remove('show');
+}
+function checkAdminPwd(){
+  var pwd=document.getElementById('adminPwd').value;
+  if(pwd===ADMIN_PWD){
+    document.getElementById('adminPwdBox').style.display='none';
+    document.getElementById('adminContent').style.display='block';
+    renderAdminTable();
+  }else{
+    document.getElementById('adminPwdErr').style.display='block';
+  }
+}
+function getAllUsers(){
+  var users=[];
+  for(var i=0;i<localStorage.length;i++){
+    var key=localStorage.key(i);
+    if(key&&key.indexOf('mp_')===0){
+      var name=key.substring(3);
+      users.push(name);
+    }
+  }
+  return users;
+}
+function getUserProgress(name){
+  try{
+    var raw=localStorage.getItem('mp_'+name);
+    if(!raw)return null;
+    return JSON.parse(raw);
+  }catch(e){return null;}
+}
+function renderAdminTable(){
+  var users=getAllUsers();
+  // 统计摘要
+  var totalLevels=0;
+  for(var c=0;c<chapters.length;c++)totalLevels+=chapters[c].levels.length;
+  var summaryHtml='';
+  summaryHtml+='<div class="admin-card"><div class="num">'+(users.length)+'</div><div class="label">已登录学生</div></div>';
+  var totalPassed=0;
+  users.forEach(function(u){
+    var p=getUserProgress(u);
+    if(p)for(var k in p)if(p[k]==='passed')totalPassed++;
+  });
+  summaryHtml+='<div class="admin-card"><div class="num">'+(totalPassed)+'</div><div class="label">总通关次数</div></div>';
+  var avg=users.length?Math.round(totalPassed/users.length*10)/10:0;
+  summaryHtml+='<div class="admin-card"><div class="num">'+avg+'</div><div class="label">人均通关数</div></div>';
+  document.getElementById('adminSummary').innerHTML=summaryHtml;
+
+  // 构建表格
+  var th='<table class="admin-table"><thead><tr><th>序号</th><th class="name">学生姓名</th><th>级别</th>';
+  for(var i=1;i<=totalLevels;i++)th+='<th>第'+i+'关</th>';
+  th+='<th>已通关</th><th>操作</th></tr></thead><tbody>';
+
+  users.forEach(function(u,i){
+    var p=getUserProgress(u);
+    var passedCount=0;
+    if(p)for(var k in p)if(p[k]==='passed')passedCount++;
+    var r=getRank(passedCount);
+    th+='<tr>';
+    th+='<td>'+(i+1)+'</td>';
+    th+='<td class="name">'+esc(u)+'</td>';
+    th+='<td class="rank-cell">'+r.emoji+' '+r.name+'</td>';
+    var gi=0;
+    for(var c=0;c<chapters.length;c++){
+      for(var l=0;l<chapters[c].levels.length;l++){
+        gi++;
+        var key=c+'-'+l;
+        var isPassed=(p&&p[key]==='passed');
+        if(isPassed){th+='<td class="passed-y">✅</td>';}else{th+='<td class="passed-n">—</td>';}
+      }
+    }
+    th+='<td><b>'+passedCount+'</b>/'+totalLevels+'</td>';
+    th+='<td><button class="admin-reset" onclick="resetUser(\''+escAttr(u)+'\')">重置</button></td>';
+    th+='</tr>';
+  });
+  th+='</tbody></table>';
+  if(users.length===0)th='<div style="text-align:center;color:#9CA3AF;padding:30px">暂无学生数据，让学生登录做题后刷新此页面。</div>';
+  document.getElementById('adminTableWrap').innerHTML=th;
+}
+function resetUser(name){
+  if(!confirm('确定要重置「'+name+'」的所有闯关进度吗？'))return;
+  localStorage.removeItem('mp_'+name);
+  renderAdminTable();
+  alert('已重置「'+name+'」的进度！');
+}
+function exportAdminData(){
+  var users=getAllUsers();
+  var totalLevels=0;
+  for(var c=0;c<chapters.length;c++)totalLevels+=chapters[c].levels.length;
+  var lines=['学生姓名,级别,已通关数'];
+  for(var i=1;i<=totalLevels;i++)lines[0]+=',第'+i+'关';
+  users.forEach(function(u){
+    var p=getUserProgress(u);
+    var passedCount=0;
+    if(p)for(var k in p)if(p[k]==='passed')passedCount++;
+    var r=getRank(passedCount);
+    var line=u+','+r.name+','+passedCount;
+    for(var c=0;c<chapters.length;c++){
+      for(var l=0;l<chapters[c].levels.length;l++){
+        var key=c+'-'+l;
+        var isPassed=(p&&p[key]==='passed');
+        line+=','+(isPassed?'✅':'—');
+      }
+    }
+    lines.push(line);
+  });
+  var csv=lines.join('\n');
+  var blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');
+  a.href=url;a.download='2107班数学闯关进度_'+fmtDate()+'.csv';
+  a.click();URL.revokeObjectURL(url);
+}
+function fmtDate(){
+  var d=new Date();
+  return d.getFullYear()+''+pf(d.getMonth()+1)+pf(d.getDate());
+  function pf(n){return n<10?'0'+n:''+n;}
+}
+
+/* ========== 登录系统 ========== */
+function doLogin(){
+  var name=document.getElementById('usernameInput').value.trim();
+  if(!name){document.getElementById('loginErr').style.display='block';return;}
+  currentUser=name;
+  document.getElementById('loginErr').style.display='none';
+  loadProgress();
+  document.getElementById('loginOverlay').style.display='none';
+  document.getElementById('mainHd').style.display='block';
+  document.getElementById('mainPw').style.display='block';
+  document.getElementById('userBar').style.display='flex';
+  document.getElementById('ftTag').style.display='block';
+  document.getElementById('ubName').textContent='👤 '+name;
+  updateRankUI();
+  render();
+  openFirstActive();
+}
+function doLogout(){
+  saveProgress();
+  currentUser='';
+  document.getElementById('userBar').style.display='none';
+  document.getElementById('mainHd').style.display='none';
+  document.getElementById('mainPw').style.display='none';
+  document.getElementById('CL').innerHTML='';
+  document.getElementById('loginOverlay').style.display='flex';
+  document.getElementById('usernameInput').value='';
+}
+function updateRankUI(){
+  var p=passL();
+  var r=getRank(p);
+  var badge=document.getElementById('rankBadge');
+  badge.textContent=r.name;
+  badge.style.background=r.need>=16?'linear-gradient(135deg,#FBBF24,#F59E0B)':r.need>=12?'#DBEAFE':r.need>=8?'#FEF3C7':r.need>=4?'#F3F4F6':'#F3F4F6';
+  badge.style.color=r.need>=16?'#92400E':'#4F46E5';
+  document.getElementById('ubRank').textContent=r.name;
+}
+
+/* ========== 进度保存（按用户） ========== */
+function saveProgress(){
+  if(!currentUser)return;
+  var o={};
+  for(var c=0;c<chapters.length;c++)for(var l=0;l<chapters[c].levels.length;l++)o[c+'-'+l]=S[c][l];
+  localStorage.setItem('mp_'+currentUser, JSON.stringify(o));
+}
+function loadProgress(){
+  S={}; ans={}; sub={};
+  for(var c=0;c<chapters.length;c++){
+    S[c]={};
+    for(var l=0;l<chapters[c].levels.length;l++){
+      S[c][l]=(c===0&&l===0)?'active':'locked';
+    }
+  }
+  if(!currentUser)return;
+  var sv=localStorage.getItem('mp_'+currentUser);
+  if(sv){
+    try{
+      var o=JSON.parse(sv);
+      for(var k in o){
+        if(o[k]==='passed'){
+          var p=k.split('-');
+          if(S[p[0]]&&S[p[0]][p[1]]!==undefined)S[p[0]][p[1]]='passed';
+        }
+      }
+      rebuild();
+    }catch(e){console.log('load err',e);}
+  }
+}
+
+/* ========== 撒花特效 ========== */
+var confettiPieces=[];
+var confettiRunning=false;
+function startConfetti(){
+  var canvas=document.getElementById('confettiCanvas');
+  canvas.style.display='block';
+  canvas.width=window.innerWidth;
+  canvas.height=window.innerHeight;
+  var ctx=canvas.getContext('2d');
+  confettiPieces=[];
+  var colors=['#4F46E5','#7C3AED','#EC4899','#F59E0B','#10B981','#EF4444','#3B82F6'];
+  for(var i=0;i<120;i++){
+    confettiPieces.push({
+      x:Math.random()*canvas.width,
+      y:Math.random()*canvas.height-canvas.height,
+      w:Math.random()*10+5,
+      h:Math.random()*6+3,
+      color:colors[Math.floor(Math.random()*colors.length)],
+      vy:Math.random()*3+2,
+      vx:(Math.random()-0.5)*3,
+      rot:Math.random()*360,
+      rv:(Math.random()-0.5)*10
+    });
+  }
+  confettiRunning=true;
+  animateConfetti(ctx,canvas);
+}
+function animateConfetti(ctx,canvas){
+  if(!confettiRunning){ctx.clearRect(0,0,canvas.width,canvas.height);return;}
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  var alive=false;
+  for(var i=0;i<confettiPieces.length;i++){
+    var p=confettiPieces[i];
+    p.y+=p.vy;p.x+=p.vx;p.rot+=p.rv;
+    if(p.y<canvas.height+50){alive=true;}
+    ctx.save();
+    ctx.translate(p.x,p.y);
+    ctx.rotate(p.rot*Math.PI/180);
+    ctx.fillStyle=p.color;
+    ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+    ctx.restore();
+  }
+  if(alive){
+    requestAnimationFrame(function(){animateConfetti(ctx,canvas);});
+  }else{
+    confettiRunning=false;
+    document.getElementById('confettiCanvas').style.display='none';
+  }
+}
+
+/* ========== 通关庆祝弹窗 ========== */
+function showCelebrate(levelName,isLast){
+  var p=passL();
+  var r=getRank(p);
+  document.getElementById('ceEmoji').textContent=isLast?'👑':r.emoji;
+  document.getElementById('ceTitle').textContent=isLast?'👑 全部通关！你是数学王者！':'🎉 恭喜通关！';
+  document.getElementById('ceSubt').textContent=isLast?'太厉害了！所有关卡已全部攻克！':'「'+levelName+'」全部正确，继续加油！';
+  document.getElementById('ceBadge').textContent=r.name;
+  document.getElementById('ceBadge').style.background=r.need>=16?'linear-gradient(135deg,#FBBF24,#F59E0B)':'#EEF2FF';
+  document.getElementById('ceBadge').style.color=r.need>=16?'#92400E':'#4F46E5';
+  document.getElementById('celebrate').classList.add('show');
+  startConfetti();
+  setTimeout(function(){if(document.getElementById('celebrate').classList.contains('show')){closeCelebrate();}},6000);
+}
+function closeCelebrate(){
+  document.getElementById('celebrate').classList.remove('show');
+  confettiRunning=false;
+  document.getElementById('confettiCanvas').style.display='none';
+}
+
+/* ========== 核心逻辑 ========== */
+function rebuild(){
+  for(var c=0;c<chapters.length;c++){
+    for(var l=0;l<chapters[c].levels.length;l++){
+      if(S[c][l]!=='passed'){
+        var pv=prev(c,l);
+        if(!pv||S[pv.c][pv.l]==='passed'){S[c][l]='active';}
+        else{S[c][l]='locked';}
+      }
+    }
+  }
+}
+function prev(c,l){
+  if(l>0)return{c:c,l:l-1};
+  if(c>0)return{c:c-1,l:chapters[c-1].levels.length-1};
+  return null;
+}
+function nxt(c,l){
+  if(l<chapters[c].levels.length-1)return{c:c,l:l+1};
+  if(c<chapters.length-1)return{c:c+1,l:0};
+  return null;
+}
+function esc(s){
+  var d=document.createElement('div');d.textContent=s;return d.innerHTML;
+}
+function escAttr(s){
+  return s.replace(/'/g,'\\\'');
+}
+function totalL(){
+  var t=0;for(var c=0;c<chapters.length;c++)t+=chapters[c].levels.length;return t;
+}
+function passL(){
+  var t=0;for(var c=0;c<chapters.length;c++)for(var l=0;l<chapters[c].levels.length;l++)if(S[c][l]==='passed')t++;return t;
+}
+function upProg(){
+  var t=totalL(),p=passL(),pct=t?Math.round(p/t*100):0;
+  var f=document.getElementById('pFill');if(f)f.style.height='100%';f.style.width=pct+'%';
+  var x=document.getElementById('pTxt');if(x)x.textContent='已通关 '+p+' / '+t+' 关（'+pct+'%）';
+  updateRankUI();
+}
+function render(){
+  var h='',gi=0;
+  for(var c=0;c<chapters.length;c++){
+    var ch=chapters[c];
+    h+='<div class="ct" style="display:block">'+esc(ch.title)+'</div>';
+    h+='<div class="ct-tips" style="display:block">'+esc(ch.tips)+'</div>';
+    for(var l=0;l<chapters[c].levels.length;l++){
+      gi++;
+      var lv=ch.levels[l],st=S[c][l];
+      var cc='lc '+(st==='locked'?'locked':'')+(st==='active'?' active':'')+(st==='passed'?' passed':'');
+      var bc='lb b'+lv.level+(st==='locked'?' bl':'')+(st==='passed'?' bp':'');
+      var si=st==='passed'?'✅':(st==='locked'?'🔒':'📖');
+      h+='<div class="'+cc+'" id="C'+c+'-'+l+'">';
+      h+='<div class="lh" onclick="tog('+c+','+l+')">';
+      h+='<div class="'+bc+'">'+gi+'</div>';
+      h+='<div class="lht"><h3>'+esc(lv.name)+'</h3><div class="ld">'+esc(lv.desc)+'</div></div>';
+      h+='<div class="ls">'+si+'</div></div>';
+      h+='<div class="lbd" id="B'+c+'-'+l+'">';
+      for(var qi=0;qi<lv.questions.length;qi++){
+        var q=lv.questions[qi],id=c+'-'+l+'-'+qi;
+        h+='<div class="qc" id="Q'+id+'"><div><span class="qn">'+(qi+1)+'</span><span class="qt">'+q.content+'</span></div>';
+        if(q.hint)h+='<div class="qh">💡 '+esc(q.hint)+'</div>';
+        if(q.type==='fill'){
+          h+='<div class="aa"><label>答：</label><input type="text" class="ai" id="I'+id+'" placeholder="输入答案" oninput="sa(\''+id+'\',this.value)"></div>';
+        }else{
+          h+='<div class="opts" id="O'+id+'">';
+          for(var oi=0;oi<q.options.length;oi++){
+            h+='<button class="ob" id="E'+id+'-'+oi+'" onclick="po(\''+id+'\','+oi+')"><span class="ol">'+LETTERS[oi]+'</span><span>'+esc(q.options[oi])+'</span></button>';
+          }
+          h+='</div>';
+        }
+        h+='<div class="fb" id="F'+id+'"></div></div>';
+      }
+      h+='<div class="rb" id="R'+c+'-'+l+'"></div>';
+      if(lv.extra&&lv.extra.length>0){
+        h+='<div class="es" id="X'+c+'-'+l+'"><h4>⚡ 加练时间！再做几道类似题目巩固：</h4>';
+        for(var ei=0;ei<lv.extra.length;ei++){
+          var eq=lv.extra[ei],eid=c+'-'+l+'-e'+ei;
+          h+='<div class="qc"><div><span class="qn">加'+(ei+1)+'</span><span class="qt">'+eq.content+'</span></div>';
+          if(eq.hint)h+='<div class="qh">💡 '+esc(eq.hint)+'</div>';
+          if(eq.type==='fill'){
+            h+='<div class="aa"><label>答：</label><input type="text" class="ai" id="I'+eid+'" placeholder="输入答案" oninput="sa(\''+eid+'\',this.value)"></div>';
+          }else{
+            h+='<div class="opts" id="O'+eid+'">';
+            for(var oi2=0;oi2<eq.options.length;oi2++){
+              h+='<button class="ob" id="E'+eid+'-'+oi2+'" onclick="po(\''+eid+'\','+oi2+')"><span class="ol">'+LETTERS[oi2]+'</span><span>'+esc(eq.options[oi2])+'</span></button>';
+            }
+            h+='</div>';
+          }
+          h+='<div class="fb" id="F'+eid+'"></div></div>';
+        }
+        h+='<button class="btn btnw" onclick="subE('+c+','+l+')" style="margin-top:8px">提交加练答案</button></div>';
+      }
+      h+='</div>';
+      h+='<div class="la">';
+      h+='<button class="btn btn1" id="S'+c+'-'+l+'" onclick="subL('+c+','+l+')">✅ 提交本关答案</button>';
+      h+='<button class="btn btns" id="N'+c+'-'+l+'" onclick="goN('+c+','+l+')" style="display:none">➡️ 进入下一关</button>';
+      h+='<button class="btn btnw" id="T'+c+'-'+l+'" onclick="retry('+c+','+l+')" style="display:none">🔄 重新挑战</button>';
+      h+='</div></div>';
+    }
+  }
+  document.getElementById('CL').innerHTML=h;
+  upProg();
+  var lcs=document.querySelectorAll('.lc');
+  for(var i=0;i<lcs.length;i++)lcs[i].style.display='block';
+}
+function tog(c,l){
+  var e=document.getElementById('C'+c+'-'+l);
+  if(e&&!e.classList.contains('locked'))e.classList.toggle('open');
+}
+function sa(id,v){ans[id]=v.trim();}
+function po(id,oi){
+  var p=id.split('-'),c=+p[0],l=+p[1];
+  if(S[c][l]==='passed')return;
+  ans[id]=oi;
+  var od=document.getElementById('O'+id);
+  if(!od)return;
+  var bs=od.querySelectorAll('.ob');
+  for(var i=0;i<bs.length;i++)bs[i].classList.remove('sel');
+  var b=document.getElementById('E'+id+'-'+oi);
+  if(b)b.classList.add('sel');
+}
+function chk(q,ua){
+  if(ua===undefined||ua==='')return null;
+  if(q.type==='choice')return ua===q.answer;
+  var ca=Array.isArray(q.answer)?q.answer:[q.answer];
+  for(var i=0;i<ca.length;i++)if(ua.toString().trim()===ca[i].toString().trim())return true;
+  return false;
+}
+function showFb(id,q,isC,isU){
+  var fb=document.getElementById('F'+id);if(!fb)return;
+  fb.classList.add('show');
+  var ct='';
+  if(q.type==='choice')ct=LETTERS[q.answer];
+  else ct=Array.isArray(q.answer)?q.answer.join(' 或 '):q.answer;
+  if(isU){fb.className='fb show fno';fb.innerHTML='⚠️ 未作答。正确答案：<b>'+ct+'</b><br>📝 '+esc(q.explanation);}
+  else if(isC){fb.className='fb show fok';fb.innerHTML='✅ 回答正确！太棒了！';}
+  else{fb.className='fb show fno';fb.innerHTML='❌ 回答错误。正确答案：<b>'+ct+'</b><br>📝 '+esc(q.explanation);}
+  var inp=document.getElementById('I'+id);
+  if(inp){inp.classList.remove('ok','no');if(!isU){inp.classList.add(isC?'ok':'no');}inp.disabled=true;}
+  var od=document.getElementById('O'+id);
+  if(od){var bs=od.querySelectorAll('.ob');for(var i=0;i<bs.length;i++){bs[i].classList.add('dis');if(i===q.answer)bs[i].classList.add('co');else if(i===ans[id]&&i!==q.answer)bs[i].classList.add('wo');}}
+}
+function lockInp(c,l){
+  var lv=chapters[c].levels[l];
+  for(var qi=0;qi<lv.questions.length;qi++){
+    var id=c+'-'+l+'-'+qi;
+    var inp=document.getElementById('I'+id);if(inp)inp.disabled=true;
+    var od=document.getElementById('O'+id);
+    if(od){var bs=od.querySelectorAll('.ob');for(var i=0;i<bs.length;i++)bs[i].classList.add('dis');}
+  }
+}
+function subL(c,l){
+  var lv=chapters[c].levels[l],allOk=true,allDone=true;
+  for(var qi=0;qi<lv.questions.length;qi++){
+    var q=lv.questions[qi],id=c+'-'+l+'-'+qi,ua=ans[id],isC=chk(q,ua);
+    if(isC===null){allDone=false;break;}
+    if(!isC)allOk=false;
+    showFb(id,q,isC,false);
+    sub[id]=true;
+  }
+  if(!allDone){alert('⚠️ 还有题目没做完！请先完成所有题目再提交。');return;}
+  lockInp(c,l);
+  var rd=document.getElementById('R'+c+'-'+l);
+  document.getElementById('S'+c+'-'+l).style.display='none';
+  if(allOk){
+    S[c][l]='passed';saveProgress();
+    rd.className='rb show rpass';rd.innerHTML='🎉 恭喜通关！本关全部正确！';
+    document.getElementById('N'+c+'-'+l).style.display='inline-block';
+    upProg();
+    var isLast=(passL()>=totalL());
+    showCelebrate(lv.name,isLast);
+    if(!isLast){
+      setTimeout(function(c2,l2){return function(){goN(c2,l2);};}(c,l),6500);
+    }
+  }else{
+    rd.className='rb show rfail';rd.innerHTML='😅 还有错题，不要气馁！先看看解析，然后重新挑战。';
+    document.getElementById('T'+c+'-'+l).style.display='inline-block';
+    var ex=document.getElementById('X'+c+'-'+l);if(ex)ex.classList.add('show');
+  }
+}
+function subE(c,l){
+  var lv=chapters[c].levels[l];if(!lv.extra)return;
+  var allOk=true;
+  for(var ei=0;ei<lv.extra.length;ei++){
+    var eq=lv.extra[ei],eid=c+'-'+l+'-e'+ei,ua=ans[eid],isC=chk(eq,ua);
+    if(isC!==true)allOk=false;
+    showFb(eid,eq,isC,isC===null);
+  }
+  if(allOk){alert('🎉 加练题全部正确！可以重新挑战本关了！');}
+  else{alert('加练题中还有错误，再看看解析！');}
+}
+function retry(c,l){
+  var lv=chapters[c].levels[l];
+  for(var qi=0;qi<lv.questions.length;qi++){
+    var id=c+'-'+l+'-'+qi;
+    delete ans[id];sub[id]=false;
+    var inp=document.getElementById('I'+id);if(inp){inp.value='';inp.disabled=false;inp.classList.remove('ok','no');}
+    var od=document.getElementById('O'+id);if(od){var bs=od.querySelectorAll('.ob');for(var i=0;i<bs.length;i++)bs[i].classList.remove('sel','co','wo','dis');}
+    var fb=document.getElementById('F'+id);if(fb){fb.className='fb';fb.classList.remove('show');}
+  }
+  document.getElementById('S'+c+'-'+l).style.display='inline-block';
+  document.getElementById('T'+c+'-'+l).style.display='none';
+  var rd=document.getElementById('R'+c+'-'+l);if(rd){rd.className='rb';rd.classList.remove('show');}
+  var ex=document.getElementById('X'+c+'-'+l);if(ex)ex.classList.remove('show');
+}
+function goN(c,l){
+  var n=nxt(c,l);
+  if(!n){showCelebrate('',true);alert('👑 恭喜！所有关卡已通关！你太厉害了！');return;}
+  S[n.c][n.l]='active';saveProgress();
+  var cur=document.getElementById('C'+c+'-'+l);if(cur)cur.classList.remove('open');
+  render();
+  setTimeout(function(n2){return function(){
+    var e=document.getElementById('C'+n2.c+'-'+n2.l);
+    if(e){e.classList.add('open');e.scrollIntoView({behavior:'smooth',block:'center'});}
+  };}(n),100);
+}
+function openFirstActive(){
+  for(var c=0;c<chapters.length;c++){
+    for(var l=0;l<chapters[c].levels.length;l++){
+      if(S[c][l]==='active'){
+        var e=document.getElementById('C'+c+'-'+l);
+        if(e){e.classList.add('open');}
+        return;
+      }
+    }
+  }
+}
+</script>
+</body>
+</html>
